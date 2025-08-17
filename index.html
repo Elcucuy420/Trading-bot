@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.O.W.I Actions HUD • v8.4.1 Pro</title>
+  <meta name="theme-color" content="#0b1324">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-512.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">🤖 A.O.W.I Actions HUD <span class="muted">• v8.4.1 Pro</span> <span class="pill offline" id="state">offline</span></div>
+      <div class="hint">Runs fully offline. Use <b>H1 ATR(14)</b> as volatility anchor. Screenshots optional; digits-only OCR will be attempted.</div>
+    </header>
+
+    <section class="panel">
+      <div class="grid">
+        <label>Price (Anchor)<input id="price" type="number" step="0.01" placeholder="e.g. 2335.70"></label>
+        <label>ATR(14) • H1<input id="atr" type="number" step="0.01" placeholder="e.g. 6.81"></label>
+        <label>Posture
+          <select id="posture">
+            <option value="classic">Classic</option>
+            <option value="classicPlus" selected>Classic+</option>
+            <option value="conservative">Conservative</option>
+            <option value="aggressive">Aggressive</option>
+          </select>
+        </label>
+        <label>H1 Bias
+          <select id="h1bias">
+            <option>Neutral</option>
+            <option>Long</option>
+            <option>Short</option>
+          </select>
+        </label>
+        <label>Spread (pts)<input id="spread" type="number" step="0.01" value="0.30"></label>
+        <label>Commission (pts, both sides)<input id="commission" type="number" step="0.01" value="0.05"></label>
+      </div>
+
+      <label class="files">
+        <span>Screenshots (optional • M5/M15/H1/H4). OCR is digits-only.</span>
+        <input id="shots" type="file" accept="image/*" multiple>
+      </label>
+
+      <div class="actions">
+        <button id="analyze">Analyze</button>
+        <button id="clear">Clear</button>
+        <select id="view">
+          <option value="table" selected>A.O.W.I Execution (Table)</option>
+          <option value="cards">A.O.W.I Execution (Cards)</option>
+        </select>
+      </div>
+
+      <div class="meta">
+        <div><b>Snapshot</b> <span id="snapshot">No run yet</span></div>
+        <div><b>Logs</b> <span id="logs">Ready.</span></div>
+      </div>
+    </section>
+
+    <section id="out"></section>
+  </div>
+
+  <!-- Tesseract (for optional digits-only OCR). Safe to load; app works if it fails. -->
+  <script defer src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script defer src="./app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(()=>{});
+      });
+    }
+  </script>
+</body>
+</html>
